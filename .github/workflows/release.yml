@@ -1,0 +1,31 @@
+name: Release veröffentlichen
+
+# Ein Push auf einen Zweig "release/v1.xx" mit Dateien im Ordner release-files
+# veröffentlicht diese als Release und löscht den Zweig danach wieder.
+on:
+  push:
+    branches: ['release/**']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME#release/}"
+          TITLE="MMI Video Studio ${TAG/v/V}"
+          NOTES="release-files/NOTES.txt"
+          FILES=$(ls release-files/* | grep -v NOTES.txt)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $FILES --clobber
+          else
+            gh release create "$TAG" $FILES --title "$TITLE" --notes-file "$NOTES" --latest
+          fi
+          git push origin --delete "$GITHUB_REF_NAME" || true
+          exit 0
