@@ -1,0 +1,4 @@
+MMI Video Studio
+(c) 2026 Dominik Kranich. Alle Rechte vorbehalten.
+Weitergabe, Veroeffentlichung oder Veraenderung nur durch Dominik Kranich oder mit seiner ausdruecklichen Zustimmung.
+Fuer die beiliegende ffmpeg.exe gilt das nicht, siehe Lizenz_ffmpeg.txt im Programmordner.
